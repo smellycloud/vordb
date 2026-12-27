@@ -1,0 +1,17 @@
+{
+  "minLines": 10,
+  "minTokens": 120,
+  "threshold": 0,
+  "mode": "strict",
+  "ignoreIdentifiers": "consistent",
+  "ignoreLiterals": true,
+  "failOnEmpty": true,
+  "reporters": ["console", "threshold"],
+  "ignore": [
+    "**/__pycache__/**",
+    "**/node_modules/**",
+    "**/build/**",
+    "**/dist/**",
+    "**/._*"
+  ]
+}

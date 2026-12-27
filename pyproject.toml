@@ -1,0 +1,111 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vordb"
+version = "0.1.0"
+description = "Core Python client and spatiotemporal query library for VORDB."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "h3==4.5.1",
+  "obstore==0.12.1",
+  "pyarrow==26.0.1",
+  "pyiceberg[pyarrow,rest-sigv4]==0.12.0",
+  "tqdm==4.70.1",
+  "pandas==2.3.3",
+  "shapely>=2.2.0,<3.0.0",
+  "apache-sedona==1.9.1",
+  "pyspark[connect]==4.1.4",
+  "pandera[pyspark]==0.36.0",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Typing :: Typed",
+]
+
+[project.scripts]
+vordb = "vordb.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "mypy==2.4.1",
+  "ruff==0.17.6",
+  "serena-agent==2.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vordb = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".*", "._*", "**/*.ipynb", "build", "dist", "node_modules"]
+
+[tool.ruff.lint]
+select = [
+  "ANN",
+  "ARG",
+  "B",
+  "C4",
+  "D",
+  "DTZ",
+  "E",
+  "ERA",
+  "F",
+  "FURB",
+  "I",
+  "ICN",
+  "PERF",
+  "PIE",
+  "PL",
+  "PTH",
+  "RET",
+  "RSE",
+  "RUF",
+  "S",
+  "SIM",
+  "T20",
+  "TRY",
+  "UP",
+  "W",
+]
+ignore = ["ANN401", "E501", "TRY003"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+  "D100",
+  "D101",
+  "D102",
+  "D103",
+  "D104",
+  "PLR2004",
+  "S101",
+]
+"_tools/**/*.py" = ["T201"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests", "_tools"]
+show_error_codes = true
+pretty = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+# These libraries ship no py.typed marker; their types are followed as Any.
+module = ["pyarrow.*", "botocore.*", "h3.*", "shapely.*", "tqdm.*"]
+ignore_missing_imports = true

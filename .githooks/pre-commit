@@ -1,0 +1,22 @@
+#!/bin/sh
+
+set -eu
+
+repository_root="$(git rev-parse --show-toplevel)"
+if [ -f "$repository_root/vordb/pyproject.toml" ]; then
+  package_root="$repository_root/vordb"
+else
+  package_root="$repository_root"
+fi
+
+if command -v python >/dev/null 2>&1; then
+  python_command=python
+elif command -v python3 >/dev/null 2>&1; then
+  python_command=python3
+else
+  echo "Python is required for vordb quality checks." >&2
+  exit 1
+fi
+
+cd "$package_root"
+exec "$python_command" _tools/check.py
